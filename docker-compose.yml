@@ -1,0 +1,25 @@
+
+services:
+  student-app:
+    build: .
+    container_name: student-management-app
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      PORT: 3000
+      DB_FILE: /app/data/students.db
+    volumes:
+      - student-data:/app/data
+    networks:
+      - student-network
+    restart: unless-stopped
+
+volumes:
+  student-data:
+    external: true
+    name: student-management-data
+
+networks:
+  student-network:
+    external: true
+    name: student-management-network

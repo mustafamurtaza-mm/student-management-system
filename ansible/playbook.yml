@@ -1,0 +1,23 @@
+
+---
+- name: Configure Student Management Environment
+
+  hosts: local
+  become: yes
+
+  tasks:
+
+    - name: Install Node.js and npm
+      ansible.builtin.apt:
+        name:
+          - nodejs
+          - npm
+        state: present
+        update_cache: yes
+
+    - name: Create application environment file
+      ansible.builtin.copy:
+        dest: "{{ playbook_dir }}/../.env"
+        content: |
+          APP_PORT=3000
+        mode: "0644"
